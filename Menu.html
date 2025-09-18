@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Unlock Trợ Năng Premium</title>
+<style>
+body {
+  margin:0; padding:0;
+  font-family:Arial,sans-serif;
+  background: linear-gradient(135deg,#0b132b,#1c2541);
+  color:#fff;
+  overflow-x:hidden;
+}
+.container {
+  max-width:500px;
+  margin:40px auto;
+  padding:20px;
+  animation:fadeIn 1.2s ease;
+}
+.card {
+  background:#1c2541;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+  transform:scale(0.95);
+  opacity:0;
+  animation:popIn 0.8s forwards;
+}
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.5s;}
+h2{margin:0;font-size:20px;}
+.status{
+  display:inline-block;
+  margin-top:10px;
+  padding:6px 14px;
+  border-radius:20px;
+  background:#2d6a4f;
+  font-size:14px;
+  font-weight:bold;
+  animation:pulse 1.5s infinite;
+}
+.status.logout{background:#b82d2d;}
+.premium-info{margin-top:10px;font-size:14px;line-height:1.6;animation:slideIn 1s ease;}
+.countdown{color:#38b000;font-weight:bold;}
+.toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#0f3460;
+  padding:12px;
+  border-radius:10px;
+  margin:12px 0;
+  transition:transform 0.3s;
+}
+.toggle:hover{transform:translateX(5px) scale(1.02);}
+.toggle label{font-size:15px;}
+.switch{position:relative;display:inline-block;width:50px;height:24px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{
+  position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;
+  background-color:#888;transition:.4s;border-radius:24px;
+}
+.slider:before{
+  position:absolute;content:"";height:18px;width:18px;
+  left:3px;bottom:3px;background-color:white;
+  transition:.4s;border-radius:50%;
+}
+input:checked + .slider{background-color:#ff9f1c;}
+input:checked + .slider:before{transform:translateX(26px);}
+.logout-btn{
+  display:block;width:100%;margin-top:20px;padding:12px;
+  background:#d62828;color:#fff;border:none;border-radius:8px;
+  font-size:16px;font-weight:bold;cursor:pointer;
+  transition:background 0.3s, transform 0.2s;
+}
+.logout-btn:hover{background:#b71c1c; transform:scale(1.05);}
+.toast{
+  position:fixed;top:20px;right:-400px;background:#1c7ed6;
+  color:#fff;padding:14px 22px;border-radius:8px;font-size:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+  transition:all 0.6s ease;z-index:9999;
+}
+.toast.show{right:20px;}
+.toast.success{background:#2d6a4f;}
+.toast.error{background:#d62828;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes popIn{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* Aimlock */
+#aimlock{
+  position:fixed;
+  top:50%; left:50%;
+  width:40px; height:40px;
+  display:none;
+  z-index:9999;
+  cursor:move;
+}
+#aimlock .circle{
+  position:absolute;
+  top:50%; left:50%;
+  width:80px; height:80px;
+  background: rgba(255,0,0,0.2);
+  border:2px solid red;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+#aimlock .dot{
+  position:absolute;
+  top:50%; left:50%;
+  width:12px; height:12px;
+  background:red;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+#aimlock .line {
+  position: absolute;
+  background: red;
+  pointer-events: none;
+}
+#aimlock .line.top {
+  width: 2px; height: 20px;
+  top: -20px; left: 50%;
+  transform: translateX(-50%);
+}
+#aimlock .line.bottom {
+  width: 2px; height: 20px;
+  bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+}
+#aimlock .line.left {
+  width: 20px; height: 2px;
+  left: -20px; top: 50%;
+  transform: translateY(-50%);
+}
+#aimlock .line.right {
+  width: 20px; height: 2px;
+  right: -20px; top: 50%;
+  transform: translateY(-50%);
+}
+
+.input-group{margin:8px 0;}
+.input-group label{display:block;margin-bottom:4px;}
+.input-group input[type="range"]{width:100%;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h2>🔓 Unlock Trợ Năng Premium</h2>
+    <p>Hỗ trợ iOS 15 → 18.6</p>
+    <div id="status" class="status">Chưa đăng nhập</div>
+  </div>
+
+  <div class="card">
+    <h2>Tính năng Premium</h2>
+    <div class="premium-info">
+      Key hết hạn sau: <span id="countdown" class="countdown">thời gian con lồn</span><br>
+      Đã lưu trên thiết bị
+    </div>
+
+    <div class="toggle">
+      <label>Unlock Trợ Năng</label>
+      <label class="switch"><input type="checkbox" id="feature1"><span class="slider"></span></label>
+    </div>
+
+    <div class="toggle">
+      <label>Tăng nhạy</label>
+      <label class="switch"><input type="checkbox" id="feature2"><span class="slider"></span></label>
+    </div>
+
+    <div class="toggle">
+      <label>Aimlock Crosshair</label>
+      <label class="switch"><input type="checkbox" id="aimlockToggle"><span class="slider"></span></label>
+    </div>
+
+    <div class="card">
+      <h2>Tùy chỉnh Aimlock</h2>
+      <div class="input-group">
+        <label>Kích thước vòng tròn: <span id="circleSizeLabel">0</span>px</label>
+        <input type="range" id="circleSize" min="0" max="20" value="0">
+      </div>
+      <div class="input-group">
+        <label>Độ mờ (opacity): <span id="circleOpacityLabel">0</span></label>
+        <input type="range" id="circleOpacity" min="0" max="0" step="0.05" value="0">
+      </div>
+      <div class="toggle">
+        <label>Hiển thị chấm đỏ</label>
+        <label class="switch"><input type="checkbox" id="dotToggle" checked><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Aimlock Crosshair -->
+<div id="aimlock">
+  <div class="circle"></div>
+  <div class="dot"></div>
+  <div class="line top"></div>
+  <div class="line bottom"></div>
+  <div class="line left"></div>
+  <div class="line right"></div>
+</div>
+
+<script>
+function showToast(message,type="success"){
+  const toast=document.getElementById("toast");
+  toast.innerText=message;
+  toast.className="toast "+type+" show";
+  setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+// Giả lập key
+let currentKey = JSON.parse(localStorage.getItem("currentKey")||"{\"expireAt\":\""+new Date(Date.now()+3600*1000).toISOString()+"\"}");+3600*1000).toISOString()+"\"}");
+const statusEl=document.getElementById("status");
+if(currentKey){statusEl.innerText="Đã đăng nhập";statusEl.classList.remove("logout");}
+else{statusEl.innerText="Chưa đăng nhập";statusEl.classList.add("logout");}
+
+// Countdown key
+function updateCountdown(){
+  if(!currentKey)return;
+  const now=new Date();
+  const expire=new Date(currentKey.expireAt);
+  const diff=expire-now;
+  if(diff<=0){showToast("⚠️ Key hết hạn!","error");localStorage.removeItem("currentKey");setTimeout(()=>window.location="login.html",2000); return;}
+  const h=Math.floor(diff/1000/60/60);
+  const m=Math.floor((diff/1000/60)%60);
+  const s=Math.floor((diff/1000)%60);
+  document.getElementById("countdown").innerText=`${h}h ${m}m ${s}s`;
+}
+setInterval(updateCountdown,1000); updateCountdown();
+
+function logout(){localStorage.removeItem("currentKey"); showToast("✅ Bạn đã đăng xuất!", "success"); setTimeout(()=>window.location="loginkey.html",2000);}
+
+// Aimlock
+const aimlock=document.getElementById("aimlock");
+const aimlockToggle=document.getElementById("aimlockToggle");
+const circle=aimlock.querySelector(".circle");
+const dot=aimlock.querySelector(".dot");
+const lines=aimlock.querySelectorAll(".line");
+
+aimlockToggle.addEventListener("change", function(){
+  if(this.checked){aimlock.style.display="block"; showToast("✅ Aimlock bật","success");}
+  else{aimlock.style.display="none"; showToast("⚠️ Aimlock tắt","error");}
+});
+
+// Drag & Drop
+let isDragging=false, offsetX=0, offsetY=0;
+aimlock.addEventListener("mousedown", e=>{
+  isDragging=true;
+  offsetX=e.clientX-aimlock.getBoundingClientRect().left;
+  offsetY=e.clientY-aimlock.getBoundingClientRect().top;
+});
+document.addEventListener("mousemove", e=>{
+  if(isDragging){
+    let x=e.clientX-offsetX;
+    let y=e.clientY-offsetY;
+    aimlock.style.left=x+"px";
+    aimlock.style.top=y+"px";
+  }
+});
+document.addEventListener("mouseup", ()=>{isDragging=false;});
+
+// Tùy chỉnh Aimlock
+const circleSizeInput=document.getElementById("circleSize");
+const circleSizeLabel=document.getElementById("circleSizeLabel");
+circleSizeInput.addEventListener("input", ()=>{
+  const size=circleSizeInput.value;
+  circle.style.width=size+"px";
+  circle.style.height=size+"px";
+  circleSizeLabel.innerText=size;
+});
+
+const circleOpacityInput=document.getElementById("circleOpacity");
+const circleOpacityLabel=document.getElementById("circleOpacityLabel");
+circleOpacityInput.addEventListener("input", ()=>{
+  const opacity=circleOpacityInput.value;
+  circle.style.background=`rgba(255,0,0,${opacity})`;
+  circleOpacityLabel.innerText=opacity;
+});
+
+// Toggle dot
+const dotToggle=document.getElementById("dotToggle");
+dotToggle.addEventListener("change", ()=>{
+  dot.style.display = dotToggle.checked ? "block" : "none";
+});
+</script>
+</body>
+</html>
